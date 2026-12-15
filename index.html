@@ -101,9 +101,73 @@ main{position:fixed;inset:var(--timeline-height) 0 0;margin:0 auto;display:grid;
 #sharing [hidden]{display:none}
 #share-feedback{font-size:14px;color:#325e47}
 ::highlight(shared-passage){background:#ffe197;color:#14263b}
+
+/* Compact reader for phones, including landscape. */
+.mobile-only{display:none}
+#browse,#viewer{color:#f7f7ee;background:#14263b;border:0;padding:0}
+#browse::backdrop,#viewer::backdrop{background:#08182999}
+#browse{width:min(100%,520px);max-width:100%;max-height:95dvh;margin:auto auto 0;padding:14px 16px max(16px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0;font:16px system-ui}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dialog-bar button,#browse .collections button,#viewer button{background:transparent;border:1px solid #899eb4;color:inherit;border-radius:6px;padding:6px 12px;min-height:44px;min-width:44px;font:15px system-ui}
+#browse .collections{margin:12px 0}
+#browse .collections button{flex:1}
+#browse .collections button[aria-pressed=true]{color:#14263b;background:#f7f7ee}
+#browse .scrub{height:44px}
+#browse .years{gap:0}
+#browse .years button{flex:1;min-height:44px;font-size:12px;padding:0}
+#browse select{font:16px system-ui;width:100%;min-height:44px;border-radius:6px;background:#f7f7ee;color:#14263b;padding:6px}
+.zoom-photo{display:block;padding:0;background:transparent;border:none;color:#284b69;font:14px system-ui;cursor:zoom-in;text-align:left}
+.zoom-photo span{display:block;padding:9px 0}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;height:100dvh;max-width:none;max-height:none;background:#0b1725}
+#viewer .dialog-bar{padding:8px 12px;justify-content:center}
+#viewer #close-photo{margin-left:auto}
+#photo-frame{overflow:auto;overscroll-behavior:contain;display:flex}
+#photo-frame img{flex:none;object-fit:contain;margin:auto;cursor:zoom-in}
+@media(max-width:650px),(max-height:520px) and (max-width:960px){
+  .mobile-only{display:block}
+  header{padding:4px 12px;box-shadow:none}
+  .mast{flex-wrap:nowrap;gap:6px}
+  .mast>strong{font-size:18px}
+  .mast .long-title,.endpaper-inner>div:first-child,.header-tools .search{display:none}
+  .header-tools{width:auto;gap:6px}
+  .header-tools button,.turns button,#share-open,#sharing button{min-height:44px;min-width:44px}
+  #search-toggle{background:transparent;border:0;color:inherit;padding:0}
+  #search-toggle svg{vertical-align:middle}
+  .mode{padding:4px 9px;font-size:14px}
+  header.searching .mast>strong,header.searching .mode{display:none}
+  header.searching .header-tools{width:100%}
+  header.searching .search{display:block;flex:1}
+  header.searching #search-toggle{order:2}
+  header.searching #search-toggle svg{display:none}
+  header.searching #search-toggle:after{content:"Done";font:15px system-ui}
+  .search input{width:100%;height:44px;font-size:16px;padding-right:44px}
+  .search-results{left:0;right:auto;width:calc(100vw - 24px);max-height:min(60dvh,420px);font-size:16px}
+  main{padding:0;position:static;display:grid;grid-row:2;margin:0}
+  html,body{height:100dvh}
+  .book{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"reading" "controls";border:none;border-radius:0;box-shadow:none}
+  .pages,.turn-leaf{grid-area:reading;border-radius:0;scrollbar-gutter:auto}
+  .turn-leaf{inset:0}
+  .sheet{border-radius:0;background:#f7f7ee;padding:6px clamp(17px,5vw,32px) 24px}
+  .sheet h2{margin-bottom:6px;padding:4px 0;border-bottom:1px solid #d4d6cb}
+  .sheet.insert h2{position:static}
+  #sharing input[type=url]{font-size:16px}
+  #share-open{flex-shrink:0;border:0;padding:6px}
+  .hand{--row:1.83em}
+  .plain .hand{--row:1.6em}
+  .insert-photo img,.zoom-photo{width:100%;max-height:none}
+  .endpaper{grid-area:controls;display:block;padding:4px 10px max(4px,env(safe-area-inset-bottom));border:0;border-radius:0;background:#14263b}
+  .turns{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;margin:0}
+  .turns button{font:14px system-ui;padding:3px 4px;border-radius:6px}
+  #browse-open{background:none;border:none}
+  #browse-open small{display:block;color:#cbd8e6;font-size:12px}
+  #browse-open span:after{content:" ▴";color:#e5cc96}
+}
+
+#browse [hidden]{display:none}
+#viewer button:disabled{opacity:.45}
 </style>
-<header><div class="mast"><strong>The Journal of David H. Pratt</strong><div class="header-tools"><div class="search"><input id="journal-search" type="search" aria-label="Search journal entries" aria-controls="journal-results" placeholder="Search journal"><button id="clear-search" class="clear-search" type="button" aria-label="Clear journal search" hidden>×</button><div id="journal-results" class="search-results" role="region" aria-label="Journal search results" hidden></div></div><button class="mode" type="button" aria-pressed="false">Plain text</button></div></div><label class="caption timeline-label" for="timeline"><span>Drag to turn the pages</span><output for="timeline">Dec 1969</output></label><input class="scrub" id="timeline" type="range" min="0" max="215" value="0" aria-valuetext="Dec 1969"><nav class="years" aria-label="Jump along the journal timeline"><button type="button" data-stop="0" aria-current="date">1969</button><button type="button" data-stop="56">1980</button><button type="button" data-stop="87">1990</button><button type="button" data-stop="118">2000</button><button type="button" data-stop="174">2010</button><button type="button" data-stop="208">2020</button><button type="button" data-stop="214">2022</button></nav></header>
-<main><div class="book"><aside class="endpaper"><div class="endpaper-inner"><div><h1>Journal</h1><p class="date-range">December 1969–April 2022</p><p class="entry-date" id="entry-date">Christmas 1969</p><p id="page-counter">Entry 1 of 292</p></div><div class="collections" aria-label="Binder sections"><button id="journal-mode" type="button" aria-pressed="true">Journal</button><button id="insert-mode" type="button" aria-pressed="false">Inserts</button></div><div class="turns"><button id="previous" type="button" disabled>Previous</button><button id="next" type="button">Next</button></div></div></aside><div class="pages" tabindex="0" role="region" aria-label="Journal entry"><article class="sheet" data-key="1969-christmas"><h2>Christmas 1969</h2><div class="hand"><p>This book was created. Keep it up to date with any special photos, <span class="red note">(now see my scrapbooks)</span> certificates and events of personal history which you feel will be of interest and inspirational to your posterity.</p>
+<header><div class="mast"><strong><span class="long-title">The Journal of </span>David H. Pratt</strong><div class="header-tools"><button class="mobile-only" id="search-toggle" aria-label="Search journal" aria-expanded="false" aria-controls="journal-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><div class="search"><input id="journal-search" type="search" aria-label="Search journal entries" aria-controls="journal-results" placeholder="Search journal"><button id="clear-search" class="clear-search" type="button" aria-label="Clear journal search" hidden>×</button><div id="journal-results" class="search-results" role="region" aria-label="Journal search results" hidden></div></div><button class="mode" type="button" aria-pressed="false">Plain text</button></div></div><label class="caption timeline-label" for="timeline"><span>Drag to turn the pages</span><output for="timeline">Dec 1969</output></label><input class="scrub" id="timeline" type="range" min="0" max="215" value="0" aria-valuetext="Dec 1969"><nav class="years" aria-label="Jump along the journal timeline"><button type="button" data-stop="0" aria-current="date">1969</button><button type="button" data-stop="56">1980</button><button type="button" data-stop="87">1990</button><button type="button" data-stop="118">2000</button><button type="button" data-stop="174">2010</button><button type="button" data-stop="208">2020</button><button type="button" data-stop="214">2022</button></nav></header>
+<main><div class="book"><aside class="endpaper"><div class="endpaper-inner"><div><h1>Journal</h1><p class="date-range">December 1969–April 2022</p><p class="entry-date" id="entry-date">Christmas 1969</p><p id="page-counter">Entry 1 of 292</p></div><div class="collections" aria-label="Binder sections"><button id="journal-mode" type="button" aria-pressed="true">Journal</button><button id="insert-mode" type="button" aria-pressed="false">Inserts</button></div><div class="turns"><button id="previous" type="button" disabled>Previous</button><button class="mobile-only" id="browse-open" aria-haspopup="dialog" title="Browse journal and inserts"><span></span><small></small></button><button id="next" type="button">Next</button></div></div></aside><div class="pages" tabindex="0" role="region" aria-label="Journal entry"><article class="sheet" data-key="1969-christmas"><h2>Christmas 1969</h2><div class="hand"><p>This book was created. Keep it up to date with any special photos, <span class="red note">(now see my scrapbooks)</span> certificates and events of personal history which you feel will be of interest and inspirational to your posterity.</p>
 <p>Every Christmas make sure this and your record Book of Remembrance are up to date and check for any missed temple work, etc.</p>
 <p>I do not intend to write a journal type diary of day to day events in my life. See my missionary journal and photos and the preceding history dated in 1960. Let's just say a lot of water has passed under the dam since then. <span class="underline">From now on, I will attempt to write down any special impressions, serious thoughts, spiritual events and highlights</span> of my life which might be of benefit to others.</p>
 <p>This decade has been very good to me and I couldn't let it pass without summing it up as follows:</p>
@@ -573,7 +637,15 @@ main{position:fixed;inset:var(--timeline-height) 0 0;margin:0 auto;display:grid;
 <article class="sheet insert" hidden data-key="insert-138"><h2>Page 4</h2><div class="hand"><p>gift nor thy place in thy fathers household never go to bed at night or arise in the morning without having thy prayers, have a prayer in thy heart always. be modest in thy apparal seek good company in thy youth &amp; not one of these blessing will go unfulfilled. nor a hair of thy head be lost nor one of thy children be lost unto thee, I rebuke the adversary for your good sealing thee up against [faint or obscured words] sealing these blessings upon you in the name of Jesus Christ our redeemer.</p><p>Amen.</p></div><div class="source">image00223.jpg</div></article>
 <article class="sheet insert" hidden data-key="insert-139"><h2>Melba</h2><div class="hand"><p>Melba</p></div><div class="source">image00224.jpg</div></article>
 <article class="sheet insert" hidden data-key="insert-140"><h2>History at Brigham Young University</h2><div class="hand"><p>History at Brigham Young University</p><p>Vol. 1, No. 2 · History Department Newsletter · Fall 2001</p><p>[University seal]</p><p>TWO FACULTY RETIRE FROM THE DEPARTMENT OF HISTORY</p><p>David H. Pratt</p><p>by Gerald Haslam</p><p>[Portrait of David H. Pratt]</p><p>David Pratt retired effective Fall Semester 2001. Those are words which are hard to believe, as David has been our family history anchor in British research for longer than anyone around here can remember. He is or was our last link with the famous genealogists of yore who have gone on, most of them, to their reward. He retires at a time when Web and Internet sites having to do with family history, numbering over 100,000, are changing the face of the discipline and the methodology employed.</p><p>David attended BYU in the early ‘60s and took his first genealogy class from Archibald F. Bennett, the Dean of family history studies in the Mormon context. He then became engaged to Beverly Stevenson and started working for Provo City Power, and was about to take a job reading meters when the Research Department of the Genealogical Society of Utah offered him a job which paid $20 more a month than Provo City did.</p><p>A member of the Church’s genealogical research team for paying patrons, David started out doing surveys for clients—checking the Temple Index Bureau and the Main Archive Section of the Church Records Archives for family group sheets already completed, in order to avoid duplication of research work. Although he preferred Northeastern States research, he was assigned to do English research under Jerry Wells. [The surname has been corrected in ink.] Later, he learned more advanced techniques from the fathers of the English research division in the Genealogical Society, Britishers David Gardner and Frank Smith. David worked at the Genealogical Society from 1960-1963, subsequently graduated from BYU and became part of the faculty here in 1966.</p><p>Members of the BYU genealogical faculty at that time were Archibald Bennett, David Gardner and Vince Jones and—after Jones left—Norman E. Wright. When David Gardner felt he could no longer continue, David replaced him. Pratt and Wright went on to become the mainstay of the</p><p>(continued on page 2)</p><p>Fred R. Gowans</p><p>by Neil L. York</p><p>[Portrait of Fred R. Gowans]</p><p>Perhaps it is true that all good things must come to an end. We certainly have proof of it here: this July Fred Gowans turned sixty-five and decided to retire; he will be missed sorely, by both students and colleagues. Fred is the proverbial American original--or, better yet, Western American original. Raised in Tooele, Utah, he spent his high school years in Erie, Pennsylvania, where he found that it is good to be tough and quick when playing against bigger (and slower) mill town boys. But Fred always had a “love affair with the American West” and was glad to be back in it when he enrolled at BYU.</p><p>He interrupted his studies to serve an LDS mission in southern California, which in those days covered half of the state and a stretch of Arizona. He was no doubt the only elder to be part owner of a filly that raced at Santa Anita (unbeknownst to his mission president, or so he thought). After returning to Provo and completing his bachelor’s degree, he took a job teaching seminary in Chandler, Arizona. His interest in researching the American West drew him back to BYU, where he worked under Gus Larson on his M.A. in History. He then headed north for a job at Box Elder High School but was not there long before he agreed to help start the Institute program at Oregon State University, where he could also work on his Ph.D. in Western U.S. History.</p><p>He liked Corvallis; still, in 1968 he was once again drawn back to BYU and he has been here ever since. He decided to leave Oregon State so that he could study under Roy Hafen--the best professional move that he ever made, as he later put it. He renewed old acquaintances, with Gene Campbell and others, and was invited to join the faculty in 1972 when he completed his Ph.D., splitting his time between History and (what was then called) Indian Education.</p><p>(continued on page 2)</p></div><div class="source">image00225.jpg</div></article>
-<article class="sheet insert" hidden data-key="insert-141"><h2>Newsletter page 2</h2><div class="hand"><p>Pratt (continued from page 1)</p><p>old genealogy B.A. program here from 1963 until the late 1970s, later joined by Ben Bloxham and Carl-Erik Johansson. Initially they were put into a college which was a catch-all for esoteric courses, the old tech school which included the nursing and welding programs and ROTC. Why it was arranged that way nobody knew, but David always said it was because if the nurses couldn’t save the patient, then at least the genealogists could do his or her temple work!</p><p>About 1980, the genealogists were transferred to the History Department. Pratt and Wright felt they weren’t reaching enough people teaching day classes at BYU so they set up a summer seminar where they reached out to the public worldwide and invited them to campus. This was the beginning of the popular Priesthood Genealogy Seminar held once a year in late summer, which still continues today. [“Priest” corrected to “Priesthood” in red ink, with “Priesthood” also written in the margin.] Pratt and Wright were also conducting seminars in Canada, California and Arizona, and frequently took American students to England to help them research British ancestry on-site.</p><p>David was one of the founders of the Utah Genealogical Association (UGA), serving on the first board of directors for several years under his old mentor and UGA’s first president Jerry Wells. David went on to publish several books and articles on English research, and is still churning out volumes in his path breaking A Guide to English Probate Records series. He believes that the Center for Family History and Genealogy, established here in November 2000, has staying power, and is excited about the increasing number of students in the genealogy major program (currently about 80). He boasts that at one time at least ten percent of employees at the Family History Library were graduates of the BYU program, and the present director of the library services, David Rencher, is also a graduate of our program.</p><p>As David’s colleagues and students alike, we will miss him and are grateful to him for all his years of service here at the university.</p><p>David, we will miss you!</p><p>Gowans (continued from page 1)</p><p>Fred has artfully balanced his love of research with his commitment to teaching, as his long list of books and legions of loyal students attest. His writing on mountain men and the fur trade eventually led to his involvement in “Legacy of the Mountain Men,” an award-winning program for PBS, and made him an on-air commentator in Ken Burn’s popular documentary “The West.” Fred’s knowledge of the mountain ranges and river systems of the trans-Mississippi U.S. is truly astounding--embarrassingly so for those of us who have been foolish enough to try and confuse him with an unmarked map.</p><p>Fred talks and writes convincingly about the American West because he has spent so much time in it, on his own exploring or retracing old trails, and with those who took his on-site Yellowstone course. Fred makes no pretenses. He dressed for class the same way that he dressed for working with his horses: Western hat, Western shirt, Levis, boots. He lives with his wife Gloria in a log home that he and his father built together; he takes as much pride in that as he does in anything he ever wrote, and is even more proud as a father and grandfather. He was always figuratively tall in the saddle here; he still is, literally, when he rides the high Uintas.</p><p>We will miss you , Cowboy!</p><p>[Illustration of a rider on horseback.]</p><p>GREETINGS FROM THE CHAIR</p><p>by Frank W. Fox</p><p>[Portrait]</p><p>The History Department held its annual retreat at the Homestead this year. After the day’s meetings were over, we dined with guests and spouses on a covered patio adjoining the main building, and through the lighted windows we could see colleagues from the College of Religious Education, who were having their own retreat in the dining room. Craig Harline joked about the humble historians huddling in a lowly tent, while CRE brethren looked down from their great and spacious building. But the evening was so lovely that no one seemed to mind our stepchild status. Besides, it was the official debut of “the magnificent seven,” all of them joining the BYU History Department for the first time. In no particular order, they are:</p><p>J. Michael Farmer. Generally known as Mike, Farmer is a native of Houston, Texas, where, as a young man, he became smitten with a young LDS</p><p>(continued on page 3)</p><p>[Newsletter page 3 does not appear in this scan batch.]</p></div><div class="source">image00226.jpg</div></article></div><div class="turn-leaf" aria-hidden="true"></div></div></main><button type="button" id="share-open" aria-label="Share" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+<article class="sheet insert" hidden data-key="insert-141"><h2>Newsletter page 2</h2><div class="hand"><p>Pratt (continued from page 1)</p><p>old genealogy B.A. program here from 1963 until the late 1970s, later joined by Ben Bloxham and Carl-Erik Johansson. Initially they were put into a college which was a catch-all for esoteric courses, the old tech school which included the nursing and welding programs and ROTC. Why it was arranged that way nobody knew, but David always said it was because if the nurses couldn’t save the patient, then at least the genealogists could do his or her temple work!</p><p>About 1980, the genealogists were transferred to the History Department. Pratt and Wright felt they weren’t reaching enough people teaching day classes at BYU so they set up a summer seminar where they reached out to the public worldwide and invited them to campus. This was the beginning of the popular Priesthood Genealogy Seminar held once a year in late summer, which still continues today. [“Priest” corrected to “Priesthood” in red ink, with “Priesthood” also written in the margin.] Pratt and Wright were also conducting seminars in Canada, California and Arizona, and frequently took American students to England to help them research British ancestry on-site.</p><p>David was one of the founders of the Utah Genealogical Association (UGA), serving on the first board of directors for several years under his old mentor and UGA’s first president Jerry Wells. David went on to publish several books and articles on English research, and is still churning out volumes in his path breaking A Guide to English Probate Records series. He believes that the Center for Family History and Genealogy, established here in November 2000, has staying power, and is excited about the increasing number of students in the genealogy major program (currently about 80). He boasts that at one time at least ten percent of employees at the Family History Library were graduates of the BYU program, and the present director of the library services, David Rencher, is also a graduate of our program.</p><p>As David’s colleagues and students alike, we will miss him and are grateful to him for all his years of service here at the university.</p><p>David, we will miss you!</p><p>Gowans (continued from page 1)</p><p>Fred has artfully balanced his love of research with his commitment to teaching, as his long list of books and legions of loyal students attest. His writing on mountain men and the fur trade eventually led to his involvement in “Legacy of the Mountain Men,” an award-winning program for PBS, and made him an on-air commentator in Ken Burn’s popular documentary “The West.” Fred’s knowledge of the mountain ranges and river systems of the trans-Mississippi U.S. is truly astounding--embarrassingly so for those of us who have been foolish enough to try and confuse him with an unmarked map.</p><p>Fred talks and writes convincingly about the American West because he has spent so much time in it, on his own exploring or retracing old trails, and with those who took his on-site Yellowstone course. Fred makes no pretenses. He dressed for class the same way that he dressed for working with his horses: Western hat, Western shirt, Levis, boots. He lives with his wife Gloria in a log home that he and his father built together; he takes as much pride in that as he does in anything he ever wrote, and is even more proud as a father and grandfather. He was always figuratively tall in the saddle here; he still is, literally, when he rides the high Uintas.</p><p>We will miss you , Cowboy!</p><p>[Illustration of a rider on horseback.]</p><p>GREETINGS FROM THE CHAIR</p><p>by Frank W. Fox</p><p>[Portrait]</p><p>The History Department held its annual retreat at the Homestead this year. After the day’s meetings were over, we dined with guests and spouses on a covered patio adjoining the main building, and through the lighted windows we could see colleagues from the College of Religious Education, who were having their own retreat in the dining room. Craig Harline joked about the humble historians huddling in a lowly tent, while CRE brethren looked down from their great and spacious building. But the evening was so lovely that no one seemed to mind our stepchild status. Besides, it was the official debut of “the magnificent seven,” all of them joining the BYU History Department for the first time. In no particular order, they are:</p><p>J. Michael Farmer. Generally known as Mike, Farmer is a native of Houston, Texas, where, as a young man, he became smitten with a young LDS</p><p>(continued on page 3)</p><p>[Newsletter page 3 does not appear in this scan batch.]</p></div><div class="source">image00226.jpg</div></article></div><div class="turn-leaf" aria-hidden="true"></div></div></main>
+<dialog id="browse" aria-labelledby="browse-title">
+  <div class="dialog-bar"><strong id="browse-title">Jump to a page</strong><button id="browse-close">Done</button></div>
+  <select id="page-picker" aria-label="Choose an entry or insert"></select>
+</dialog>
+<dialog id="viewer" aria-label="Enlarged image">
+  <div class="dialog-bar"><button id="smaller" aria-label="Zoom out">−</button><button id="larger" aria-label="Zoom in">+</button><button id="close-photo">Close</button></div>
+  <div id="photo-frame" tabindex="0"><img alt=""></div>
+</dialog><button type="button" id="share-open" aria-label="Share" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
 <dialog id="sharing" aria-labelledby="share-title">
 <h2 id="share-title">Share</h2>
 <p id="share-hint">Select text on the page before opening Share to link directly to a passage.</p>
@@ -640,6 +712,7 @@ function show(index,action='push'){
   date.value=isJournal?label:"Binder inserts";
   counter.textContent=isJournal?'Entry '+(current+1)+' of '+journalCount:'Insert '+(current-journalCount+1)+' of '+(pages.length-journalCount);
   entryDate.textContent=pages[current].querySelector('h2').textContent;
+  updateBrowse();
   previous.disabled=current===(isJournal?0:journalCount);
   next.disabled=current===(isJournal?journalCount-1:pages.length-1);
   yearButtons.forEach(button=>{
@@ -692,12 +765,14 @@ function textRange(element,offset,length){
   return started&&!range.collapsed?range:null;
 }
 function scrollToRange(range){
-  const inset=pages[current].querySelector('h2').offsetHeight+18;
+  const heading=pages[current].querySelector('h2');
+  const inset=getComputedStyle(heading).position==='sticky'?heading.offsetHeight+18:18;
   readingPane.scrollTop+=range.getBoundingClientRect().top-readingPane.getBoundingClientRect().top-inset;
 }
 function selectMatch(entry,passage,offset,length){
   results.hidden=true;
   const range=textRange(passage.element,offset,length);
+  if(compact.matches)setSearch(false);
   show(entry.index);
   readingPane.focus({preventScroll:true});
   if(range){
@@ -762,6 +837,107 @@ document.querySelector('.search').addEventListener('keydown',event=>{
 document.addEventListener('pointerdown',event=>{
   if(!event.target.closest('.search'))results.hidden=true;
 });
+
+// Move the existing controls so both layouts use the same timeline and state.
+const compact=matchMedia('(max-width:650px),(max-height:520px) and (max-width:960px)');
+const browse=document.querySelector('#browse');
+const browseOpen=document.querySelector('#browse-open');
+const picker=document.querySelector('#page-picker');
+const collections=document.querySelector('.collections');
+const timelineControls=[document.querySelector('.timeline-label'),timeline,document.querySelector('.years')];
+const searchToggle=document.querySelector('#search-toggle');
+function setSearch(open){
+  header.classList.toggle('searching',open);
+  searchToggle.setAttribute('aria-expanded',String(open));
+  searchToggle.setAttribute('aria-label',open?'Close search':'Search journal');
+  if(open)search.focus();
+  else{results.hidden=true;search.blur();}
+}
+searchToggle.addEventListener('click',()=>setSearch(!header.classList.contains('searching')));
+header.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&compact.matches){setSearch(false);searchToggle.focus();}
+});
+function layoutReader(){
+  browse.close();
+  setSearch(false);
+  if(compact.matches){
+    browse.insertBefore(collections,picker);
+    browse.append(...timelineControls);
+  }else{
+    document.querySelector('.endpaper-inner').insertBefore(collections,previous.parentNode);
+    timelineControls.forEach(el=>el.hidden=false);
+    header.append(...timelineControls);
+  }
+  syncTimelineHeight();
+}
+compact.addEventListener('change',layoutReader);
+layoutReader();
+function updateBrowse(){
+  const journal=current<journalCount;
+  const total=journal?journalCount:pages.length-journalCount;
+  const start=journal?0:journalCount;
+  browseOpen.querySelector('span').textContent=journal?'Journal':'Inserts';
+  browseOpen.querySelector('small').textContent=(current-start+1)+' of '+total;
+  if(!browse.open)return;
+  if(picker.options.length!==total){
+    picker.replaceChildren(...searchEntries.slice(start,start+total).map((entry,i)=>
+      new Option((i+1)+' · '+entry.date,entry.index)));
+  }
+  picker.value=String(current);
+  timelineControls.forEach(el=>el.hidden=!journal);
+}
+browseOpen.addEventListener('click',()=>{browse.showModal();updateBrowse();});
+document.querySelector('#browse-close').addEventListener('click',()=>browse.close());
+picker.addEventListener('change',()=>{show(Number(picker.value));browse.close();});
+yearButtons.forEach(button=>button.addEventListener('click',()=>browse.close()));
+browse.addEventListener('click',event=>{
+  if(event.target===browse&&event.clientY<browse.getBoundingClientRect().top)browse.close();
+});
+
+const viewer=document.querySelector('#viewer');
+const frame=document.querySelector('#photo-frame');
+const photo=frame.querySelector('img');
+const smaller=document.querySelector('#smaller');
+const larger=document.querySelector('#larger');
+let zoom=1;
+function scalePhoto(value){
+  if(!viewer.open||!photo.naturalWidth)return;
+  const centerX=(frame.scrollLeft+frame.clientWidth/2)/frame.scrollWidth;
+  const centerY=(frame.scrollTop+frame.clientHeight/2)/frame.scrollHeight;
+  zoom=Math.min(6,Math.max(1,value));
+  const fit=Math.min(frame.clientWidth/photo.naturalWidth,frame.clientHeight/photo.naturalHeight);
+  photo.style.width=Math.floor(photo.naturalWidth*fit*zoom)+'px';
+  photo.style.height=Math.floor(photo.naturalHeight*fit*zoom)+'px';
+  frame.scrollLeft=centerX*frame.scrollWidth-frame.clientWidth/2;
+  frame.scrollTop=centerY*frame.scrollHeight-frame.clientHeight/2;
+  smaller.disabled=zoom===1;
+  larger.disabled=zoom===6;
+  photo.style.cursor=zoom===1?'zoom-in':'zoom-out';
+}
+new ResizeObserver(()=>scalePhoto(zoom)).observe(frame);
+photo.onload=()=>scalePhoto(1);
+photo.onclick=()=>scalePhoto(zoom===1?2:1);
+smaller.onclick=()=>scalePhoto(zoom-1);
+larger.onclick=()=>scalePhoto(zoom+1);
+document.querySelector('#close-photo').onclick=()=>viewer.close();
+for(const img of document.querySelectorAll('.insert-photo img')){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='zoom-photo';
+  button.setAttribute('aria-haspopup','dialog');
+  const label=document.createElement('span');
+  label.textContent='⤢  Enlarge image';
+  img.replaceWith(button);
+  button.append(img,label);
+  button.onclick=()=>{
+    zoom=1;
+    photo.alt=img.alt;
+    photo.src=img.src;
+    viewer.showModal();
+    scalePhoto(1);
+  };
+}
+
 // Keys are permanent. Assign new items unused keys, even when dates repeat.
 const byKey=new Map(pages.map((page,i)=>[page.dataset.key,i]));
 const shareOpen=document.querySelector('#share-open');
@@ -820,6 +996,9 @@ function restorePassage(token){
   document.fonts.ready.then(scroll);
 }
 function followLink(){
+  if(browse.open)browse.close();
+  if(viewer.open)viewer.close();
+  if(sharing.open)sharing.close();
   const [key,token]=location.hash.slice(1).split('~');
   const index=byKey.get(key)??0;
   show(index,'restore');
